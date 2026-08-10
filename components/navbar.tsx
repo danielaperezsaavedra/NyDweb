@@ -1,147 +1,75 @@
-"use client";
+'use client'
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { ArrowRight, Menu, X } from 'lucide-react'
+
+const navLinks = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#nosotros', label: 'Nosotros' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#proceso', label: 'Proceso' },
+  { href: '#contacto', label: 'Contacto' },
+]
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll)
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "border-b border-white/10 bg-[#07111f]/85 shadow-[0_8px_30px_rgba(0,0,0,0.2)] backdrop-blur-xl"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
-        
-        {/* Logo */}
-        <Link
-          href="/"
-          aria-label="NyDweb - Inicio"
-          className="group flex items-center gap-3"
-        >
-          {/* Símbolo ND */}
-          <div
-            className="
-              relative flex h-10 w-10 items-center justify-center
-              overflow-hidden rounded-xl
-              border border-blue-400/30
-              bg-blue-500/10
-              shadow-[0_0_20px_rgba(59,130,246,0.15)]
-              transition-all duration-300
-              group-hover:scale-105
-              group-hover:border-blue-400/60
-              group-hover:bg-blue-500/20
-              group-hover:shadow-[0_0_30px_rgba(59,130,246,0.35)]
-            "
-          >
-            {/* Glow interno */}
-            <span
-              className="
-                absolute inset-0
-                bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.25),transparent_70%)]
-                opacity-0
-                transition-opacity duration-300
-                group-hover:opacity-100
-              "
-            />
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      scrolled ? 'bg-bone-50/95 shadow-[0_1px_0_rgba(22,32,43,.12)] backdrop-blur-md' : 'bg-transparent'
+    }`}>
+      <nav className="container-nyd flex h-[76px] items-center justify-between">
+        <a href="#" className={`flex items-center gap-3 ${scrolled ? 'text-night-900' : 'text-bone-50'}`} aria-label="NyDweb, inicio">
+          <span className="flex h-8 w-8 items-center justify-center bg-petrol-600 text-sm font-black text-bone-50">N</span>
+          <span className="font-display text-xl tracking-tight">NyD<span className={scrolled ? 'text-petrol-600' : 'text-petrol-100'}>web</span></span>
+        </a>
 
-            {/* ND */}
-            <span
-              className="
-                relative z-10
-                select-none
-                text-[13px]
-                font-black
-                leading-none
-                tracking-[-0.12em]
-                text-blue-400
-                transition-all duration-300
-                group-hover:text-blue-300
-              "
-            >
-              ND
-            </span>
+        <div className="hidden items-center gap-8 lg:flex">
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href} className={`border-b border-transparent pb-1 text-sm transition-colors hover:border-terra-500 ${
+              scrolled ? 'text-ink-700 hover:text-night-900' : 'text-bone-200 hover:text-bone-50'
+            }`}>
+              {link.label}
+            </a>
+          ))}
+          <a href="#contacto" data-analytics-source="navbar_desktop" className={`inline-flex items-center gap-2 px-5 py-3 text-xs font-bold uppercase tracking-[.14em] transition-colors ${
+            scrolled ? 'bg-night-900 text-bone-50 hover:bg-petrol-700' : 'border border-bone-100/40 text-bone-50 hover:bg-bone-50 hover:text-night-900'
+          }`}>
+            Hablemos <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+
+        <button type="button" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          className={`lg:hidden ${scrolled || open ? 'text-night-900' : 'text-bone-50'}`}>
+          {open ? <X /> : <Menu />}
+        </button>
+      </nav>
+
+      {open && (
+        <div className="border-t border-bone-200 bg-bone-50 lg:hidden">
+          <div className="container-nyd flex flex-col gap-1 py-5">
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} onClick={() => setOpen(false)}
+                className="border-b border-bone-200 py-4 font-display text-2xl text-night-900 hover:text-petrol-600">
+                {link.label}
+              </a>
+            ))}
+            <a href="#contacto" data-analytics-source="navbar_mobile" onClick={() => setOpen(false)}
+              className="mt-4 inline-flex items-center justify-center gap-2 bg-night-900 px-5 py-4 text-xs font-bold uppercase tracking-[.14em] text-bone-50">
+              Hablemos <ArrowRight className="h-3.5 w-3.5" />
+            </a>
           </div>
-
-          {/* Nombre */}
-          <span
-            className="
-              text-xl
-              font-bold
-              tracking-tight
-              text-white
-              transition-colors duration-300
-              group-hover:text-blue-300
-            "
-          >
-            NyDweb
-          </span>
-        </Link>
-
-        {/* Navigation */}
-        <nav className="hidden items-center gap-8 md:flex">
-          <Link
-            href="/"
-            className="text-sm font-medium text-white/70 transition-colors hover:text-blue-400"
-          >
-            Inicio
-          </Link>
-
-          <Link
-            href="/servicios"
-            className="text-sm font-medium text-white/70 transition-colors hover:text-blue-400"
-          >
-            Servicios
-          </Link>
-
-          <Link
-            href="/proyectos"
-            className="text-sm font-medium text-white/70 transition-colors hover:text-blue-400"
-          >
-            Proyectos
-          </Link>
-
-          <Link
-            href="/nosotros"
-            className="text-sm font-medium text-white/70 transition-colors hover:text-blue-400"
-          >
-            Nosotros
-          </Link>
-
-          <Link
-            href="/contacto"
-            className="
-              rounded-full
-              border border-blue-400/30
-              bg-blue-500/10
-              px-5 py-2.5
-              text-sm font-semibold
-              text-blue-300
-              transition-all duration-300
-              hover:border-blue-400/60
-              hover:bg-blue-500/20
-              hover:text-white
-              hover:shadow-[0_0_25px_rgba(59,130,246,0.2)]
-            "
-          >
-            Hablemos
-          </Link>
-        </nav>
-      </div>
+        </div>
+      )}
     </header>
-  );
+  )
 }
