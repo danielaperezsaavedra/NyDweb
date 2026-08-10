@@ -44,9 +44,9 @@ export default function Contact() {
               Rellena el formulario y te respondemos lo antes posible. Sin compromisos, sin letra pequeña. Simplemente hablamos.
             </p>
             <div className="mt-10 space-y-5">
-              <a href="mailto:neisserpinopaz@gmail.com" className="flex items-center gap-4 text-sm text-bone-100 hover:text-terra-500">
+              <a href="mailto:nydwebb@gmail.com" className="flex items-center gap-4 text-sm text-bone-100 hover:text-terra-500">
                 <span className="flex h-10 w-10 items-center justify-center bg-white/5 text-petrol-500"><Mail className="h-4 w-4"/></span>
-                neisserpinopaz@gmail.com
+                nydwebb@gmail.com
               </a>
               <a href="tel:+34684788718" className="flex items-center gap-4 text-sm text-bone-100 hover:text-terra-500">
                 <span className="flex h-10 w-10 items-center justify-center bg-white/5 text-petrol-500"><Phone className="h-4 w-4"/></span>
