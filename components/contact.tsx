@@ -48,9 +48,18 @@ export default function Contact() {
                 <span className="flex h-10 w-10 items-center justify-center bg-white/5 text-petrol-500"><Mail className="h-4 w-4"/></span>
                 neisserpinopaz@gmail.com
               </a>
+              <div className="mt-10 space-y-5">
+              <a href="mailto:daniela.saprez@gmail.com" className="flex items-center gap-4 text-sm text-bone-100 hover:text-terra-500">
+                <span className="flex h-10 w-10 items-center justify-center bg-white/5 text-petrol-500"><Mail className="h-4 w-4"/></span>
+                daniela.saprez@gmail.com
+              </a>
               <a href="tel:+34684788718" className="flex items-center gap-4 text-sm text-bone-100 hover:text-terra-500">
                 <span className="flex h-10 w-10 items-center justify-center bg-white/5 text-petrol-500"><Phone className="h-4 w-4"/></span>
                 +34 684 78 87 18
+              </a>
+              <a href="tel:+34711279382" className="flex items-center gap-4 text-sm text-bone-100 hover:text-terra-500">
+                <span className="flex h-10 w-10 items-center justify-center bg-white/5 text-petrol-500"><Phone className="h-4 w-4"/></span>
+                +34 711 27 93 82
               </a>
             </div>
           </div>
