@@ -1,107 +1,38 @@
+import { Globe2, Code2, ShoppingBag, Wrench, LineChart, Lightbulb } from 'lucide-react'
+
 const services = [
-  {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-6 h-6">
-        <rect x="3" y="3" width="18" height="14" rx="2" />
-        <path d="M7 21h10M12 17v4" />
-      </svg>
-    ),
-    title: 'Diseño Web',
-    description:
-      'Páginas modernas, atractivas y completamente adaptadas a móviles, tablets y ordenadores.',
-  },
-  {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-6 h-6">
-        <polyline points="16 18 22 12 16 6" />
-        <polyline points="8 6 2 12 8 18" />
-      </svg>
-    ),
-    title: 'Desarrollo Web',
-    description:
-      'Sitios rápidos, seguros y escalables construidos con tecnologías modernas y mejores prácticas.',
-  },
-  {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-6 h-6">
-        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-        <line x1="3" y1="6" x2="21" y2="6" />
-        <path d="M16 10a4 4 0 0 1-8 0" />
-      </svg>
-    ),
-    title: 'Tiendas Online',
-    description:
-      'Comercios electrónicos profesionales para vender tus productos o servicios en internet.',
-  },
-  {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-6 h-6">
-        <path d="M12 20h9" />
-        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-      </svg>
-    ),
-    title: 'Mantenimiento Web',
-    description:
-      'Actualizaciones, seguridad, copias de seguridad y soporte técnico continuo para tu sitio.',
-  },
-  {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-6 h-6">
-        <circle cx="12" cy="12" r="10" />
-        <line x1="2" y1="12" x2="22" y2="12" />
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-      </svg>
-    ),
-    title: 'Marketing Digital',
-    description:
-      'Mejoramos tu presencia online, SEO y estrategia digital para atraer más clientes.',
-  },
-  {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-6 h-6">
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 16v-4M12 8h.01" />
-      </svg>
-    ),
-    title: 'Asesoramiento Digital',
-    description:
-      'Si no sabes por dónde empezar, te guiamos para encontrar la mejor solución para tu negocio.',
-  },
+  { icon: Globe2, title: 'Diseño Web', description: 'Páginas modernas, atractivas y completamente adaptadas a móviles, tablets y ordenadores.' },
+  { icon: Code2, title: 'Desarrollo Web', description: 'Sitios rápidos, seguros y escalables construidos con tecnologías modernas y mejores prácticas.' },
+  { icon: ShoppingBag, title: 'Tiendas Online', description: 'Comercios electrónicos profesionales para vender tus productos o servicios en internet.' },
+  { icon: Wrench, title: 'Mantenimiento Web', description: 'Actualizaciones, seguridad, copias de seguridad y soporte técnico continuo para tu sitio.' },
+  { icon: LineChart, title: 'Marketing Digital', description: 'Mejoramos tu presencia online, SEO y estrategia digital para atraer más clientes.' },
+  { icon: Lightbulb, title: 'Asesoramiento Digital', description: 'Si no sabes por dónde empezar, te guiamos para encontrar la mejor solución para tu negocio.' },
 ]
 
 export default function Services() {
   return (
-    <section id="servicios" className="py-24 px-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Section header */}
-        <div className="max-w-xl mb-16">
-          <p className="text-primary text-sm font-medium mb-3 uppercase tracking-widest">
-            Servicios
+    <section id="servicios" className="bg-bone-50 py-20 md:py-28">
+      <div className="container-nyd">
+        <header className="max-w-3xl">
+          <p className="eyebrow flex items-center gap-3 text-petrol-600"><span className="h-px w-8 bg-current/50" />Servicios</p>
+          <h2 className="mt-5 text-4xl leading-[1.12] md:text-[2.7rem]">Todo lo que necesitas para crecer online</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-700">
+            Desde el diseño hasta la estrategia digital, cubrimos cada aspecto de tu presencia en internet con un servicio cercano y personalizado.
           </p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-balance leading-tight mb-4">
-            Todo lo que necesitas para crecer online
-          </h2>
-          <p className="text-muted-foreground leading-relaxed">
-            Desde el diseño hasta la estrategia digital, cubrimos cada aspecto de tu presencia en
-            internet con un servicio cercano y personalizado.
-          </p>
-        </div>
+        </header>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((service) => (
-            <div
-              key={service.title}
-              className="group p-6 rounded-2xl border border-border bg-card card-hover"
-            >
-              <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
-                {service.icon}
+        <div className="mt-14 grid gap-px overflow-hidden border border-bone-200 bg-bone-200 md:grid-cols-2 lg:grid-cols-3">
+          {services.map(({icon: Icon, title, description}, i) => (
+            <article key={title} className="group bg-bone-50 p-8 transition-colors duration-300 hover:bg-bone-100 md:p-9">
+              <div className="flex items-start justify-between gap-4">
+                <span className="flex h-11 w-11 items-center justify-center bg-petrol-100 text-petrol-700">
+                  <Icon className="h-5 w-5" strokeWidth={1.5} />
+                </span>
+                <span className="eyebrow text-terra-600">0{i+1}</span>
               </div>
-              <h3 className="font-display font-semibold text-lg text-foreground mb-2">
-                {service.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
-            </div>
+              <h3 className="mt-7 text-2xl leading-snug">{title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink-700">{description}</p>
+            </article>
           ))}
         </div>
       </div>

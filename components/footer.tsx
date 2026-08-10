@@ -1,68 +1,37 @@
-const navLinks = [
-  { href: '#servicios', label: 'Servicios' },
-  { href: '#nosotros', label: 'Nosotros' },
-  { href: '#proyectos', label: 'Proyectos' },
-  { href: '#proceso', label: 'Proceso' },
-  { href: '#contacto', label: 'Contacto' },
-]
+import { MapPin } from 'lucide-react'
 
-function MapPinIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 shrink-0" aria-hidden>
-      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z" />
-      <circle cx="12" cy="10" r="3" />
-    </svg>
-  )
-}
+const navLinks = [
+  ['#servicios','Servicios'],['#nosotros','Nosotros'],['#proyectos','Proyectos'],['#proceso','Proceso'],['#contacto','Contacto']
+]
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border py-12 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-10">
-          {/* Logo + tagline */}
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="w-7 h-7 rounded-md bg-primary flex items-center justify-center text-primary-foreground font-display font-bold text-sm select-none">
-                N
-              </span>
-              <span className="font-display font-semibold text-foreground tracking-tight">
-                NyD<span className="text-primary">web</span>
-              </span>
+    <footer className="bg-night-950 pt-16 pb-8 text-bone-300 md:pt-20">
+      <div className="container-nyd">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-3">
+              <span className="flex h-8 w-8 items-center justify-center bg-petrol-600 text-sm font-black text-bone-50">N</span>
+              <span className="font-display text-2xl text-bone-100">NyD<span className="text-petrol-500">web</span></span>
             </div>
-            <p className="text-xs text-muted-foreground max-w-xs leading-relaxed mb-1.5">
-              Diseño web · Desarrollo web · Aplicaciones a medida
-            </p>
-            <p className="text-xs text-muted-foreground flex items-center gap-1">
-              <MapPinIcon />
-              Madrid, España
-            </p>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed">Diseño web · Desarrollo web · Aplicaciones a medida. Soluciones digitales con criterio, desde Madrid.</p>
+            <p className="mt-4 flex items-center gap-2 text-xs"><MapPin className="h-3.5 w-3.5 text-terra-500"/> Madrid, España</p>
           </div>
-
-          {/* Nav links */}
-          <nav aria-label="Footer navigation">
-            <ul className="flex flex-wrap gap-6">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+          <div className="md:col-span-3">
+            <p className="eyebrow text-petrol-500">Navegación</p>
+            <ul className="mt-5 space-y-3 text-sm">
+              {navLinks.map(([href,label])=><li key={href}><a href={href} className="hover:text-bone-100">{label}</a></li>)}
             </ul>
-          </nav>
+          </div>
+          <div className="md:col-span-4">
+            <p className="eyebrow text-petrol-500">¿Tienes un proyecto?</p>
+            <p className="mt-5 font-display text-2xl text-bone-100">Hablemos de lo que necesitas.</p>
+            <a href="mailto:hola@nydweb.es" className="editorial-link mt-6 text-bone-100 hover:text-terra-500">hola@nydweb.es →</a>
+          </div>
         </div>
-
-        <div className="pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} NyDweb. Todos los derechos reservados.
-          </p>
-          <p className="text-xs text-muted-foreground">
-            hola@nydweb.es
-          </p>
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-7 text-xs md:flex-row md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} NyDweb. Todos los derechos reservados.</p>
+          <p>Diseño & desarrollo web · Madrid</p>
         </div>
       </div>
     </footer>
