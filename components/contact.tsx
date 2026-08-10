@@ -71,13 +71,13 @@ export default function Contact() {
                   </div>
                   <div className="grid gap-7 sm:grid-cols-2">
                     <Field id="name" label="Nombre *" value={form.name} onChange={handleChange} required placeholder="Tu nombre" />
-                    <Field id="company" label="Empresa" value={form.company} onChange={handleChange} placeholder="Tu empresa" />
+                    <Field id="company" label="Empresa" value={form.company} onChange={handleChange} placeholder="Tu empresa(opcional)" />
                     <Field id="email" label="Correo electrónico *" type="email" value={form.email} onChange={handleChange} required placeholder="correo@ejemplo.com" />
                     <Field id="phone" label="Teléfono" type="tel" value={form.phone} onChange={handleChange} placeholder="+34 600 000 000" />
                   </div>
                   <div className="grid gap-7 sm:grid-cols-2">
                     <SelectField id="service" label="¿Qué necesitas? *" value={form.service} onChange={handleChange} required options={['Página web','Tienda online','Aplicación web','Rediseño web','Mantenimiento web','Marketing digital','Otro']} />
-                    <SelectField id="budget" label="Presupuesto aproximado" value={form.budget} onChange={handleChange} options={['Prefiero hablarlo','Menos de 500 €','500 € – 1.000 €','1.000 € – 2.500 €','2.500 € – 5.000 €','Más de 5.000 €']} />
+                    <SelectField id="budget" label="Presupuesto aproximado" value={form.budget} onChange={handleChange} options={['Prefiero hablarlo','0€ – 500 €','500 € – 1.000 €','1.000 € – 2.500 €','2.500 € – 5.000 €','Más de 5.000 €']} />
                   </div>
                   <div>
                     <label htmlFor="message" className="eyebrow block text-ink-500">Cuéntanos tu proyecto *</label>
