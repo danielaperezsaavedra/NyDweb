@@ -131,7 +131,7 @@ export async function POST(request: NextRequest) {
     ])
 
     const allowedBudgets = new Set([
-      'Menos de 500 €',
+      '0€ – 500 €',
       '500 € – 1.000 €',
       '1.000 € – 2.500 €',
       '2.500 € – 5.000 €',
