@@ -2,331 +2,104 @@
 
 import { useState } from 'react'
 import { track } from '@vercel/analytics'
+import { ArrowRight, Mail, Phone } from 'lucide-react'
 
-type ContactForm = {
-  name: string
-  company: string
-  email: string
-  phone: string
-  message: string
-  service: string
-  budget: string
-  website: string
-}
-
-const initialForm: ContactForm = {
-  name: '',
-  company: '',
-  email: '',
-  phone: '',
-  message: '',
-  service: '',
-  budget: '',
-  website: '',
-}
+type ContactForm = { name:string; company:string; email:string; phone:string; message:string; service:string; budget:string; website:string }
+const initialForm: ContactForm = { name:'', company:'', email:'', phone:'', message:'', service:'', budget:'', website:'' }
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [errorMessage, setErrorMessage] = useState('')
-  const [form, setForm] = useState<ContactForm>(initialForm)
+  const [submitted,setSubmitted]=useState(false)
+  const [isSubmitting,setIsSubmitting]=useState(false)
+  const [errorMessage,setErrorMessage]=useState('')
+  const [form,setForm]=useState<ContactForm>(initialForm)
 
-  function handleChange(
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) {
-    setForm({ ...form, [e.target.name]: e.target.value })
-    if (errorMessage) setErrorMessage('')
+  function handleChange(e: React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>) {
+    setForm({...form,[e.target.name]:e.target.value})
+    if(errorMessage) setErrorMessage('')
   }
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-
-    if (isSubmitting) return
-
-    setErrorMessage('')
-    setIsSubmitting(true)
-
+  async function handleSubmit(e:React.FormEvent) {
+    e.preventDefault(); if(isSubmitting) return
+    setErrorMessage(''); setIsSubmitting(true)
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(form),
-      })
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.error || 'No se pudo enviar el mensaje.')
-      }
-
-      track('contact_form_submitted', {
-        source: 'contact_section',
-        service: form.service || 'not_specified',
-        budget: form.budget || 'not_specified',
-      })
-
-      setSubmitted(true)
-      setForm(initialForm)
-    } catch (error) {
-      console.error(error)
-
-      track('contact_form_error', {
-        source: 'contact_section',
-      })
-
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : 'No se pudo enviar el mensaje. Por favor, inténtalo nuevamente.'
-      )
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
-  function handleNewMessage() {
-    setSubmitted(false)
-    setErrorMessage('')
+      const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(form)})
+      const data=await response.json()
+      if(!response.ok) throw new Error(data.error||'No se pudo enviar el mensaje.')
+      track('contact_form_submitted',{source:'contact_section',service:form.service||'not_specified',budget:form.budget||'not_specified'})
+      setSubmitted(true); setForm(initialForm)
+    } catch(error) {
+      track('contact_form_error',{source:'contact_section'})
+      setErrorMessage(error instanceof Error ? error.message : 'No se pudo enviar el mensaje. Por favor, inténtalo nuevamente.')
+    } finally { setIsSubmitting(false) }
   }
 
   return (
-    <section id="contacto" className="py-24 px-6 bg-card/40">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-        {/* Left: info */}
-        <div>
-          <p className="text-primary text-sm font-medium mb-3 uppercase tracking-widest">
-            Contacto
-          </p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-balance leading-tight mb-6">
-            ¿Tienes una idea?{' '}
-            <span className="text-gradient">Cuéntanosla.</span>
-          </h2>
-          <p className="text-muted-foreground leading-relaxed mb-10">
-            Rellena el formulario y te respondemos lo antes posible. Sin compromisos, sin letra
-            pequeña. Simplemente hablamos.
-          </p>
-
-          <div className="flex flex-col gap-5">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-5 h-5">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Correo electrónico</p>
-                <p className="text-sm text-foreground font-medium">neisserpinopaz@gmail.com</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-5 h-5">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.24 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16a2 2 0 0 1 .27.92z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Teléfono / WhatsApp</p>
-                <p className="text-sm text-foreground font-medium">+34 684 78 87 18</p>
-              </div>
+    <section id="contacto" className="bg-night-900 py-20 text-bone-100 md:py-28">
+      <div className="container-nyd">
+        <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <p className="eyebrow flex items-center gap-3 text-bone-300"><span className="h-px w-8 bg-terra-500" />Hablemos</p>
+            <h2 className="mt-6 text-4xl leading-[1.1] md:text-[3.2rem]">¿Tienes una idea? <span className="italic text-petrol-100">Cuéntanosla.</span></h2>
+            <p className="mt-7 max-w-md text-base leading-relaxed text-bone-300">
+              Rellena el formulario y te respondemos lo antes posible. Sin compromisos, sin letra pequeña. Simplemente hablamos.
+            </p>
+            <div className="mt-10 space-y-5">
+              <a href="mailto:neisserpinopaz@gmail.com" className="flex items-center gap-4 text-sm text-bone-100 hover:text-terra-500">
+                <span className="flex h-10 w-10 items-center justify-center bg-white/5 text-petrol-500"><Mail className="h-4 w-4"/></span>
+                neisserpinopaz@gmail.com
+              </a>
+              <a href="tel:+34684788718" className="flex items-center gap-4 text-sm text-bone-100 hover:text-terra-500">
+                <span className="flex h-10 w-10 items-center justify-center bg-white/5 text-petrol-500"><Phone className="h-4 w-4"/></span>
+                +34 684 78 87 18
+              </a>
             </div>
           </div>
-        </div>
 
-        {/* Right: form */}
-        <div className="rounded-2xl border border-border bg-card p-8">
-          {submitted ? (
-            <div className="flex flex-col items-center justify-center text-center py-10 gap-4">
-              <div className="w-14 h-14 rounded-full bg-primary/20 text-primary flex items-center justify-center">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-7 h-7">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </div>
-              <h3 className="font-display text-xl font-semibold text-foreground">
-                ¡Solicitud recibida!
-              </h3>
-              <p className="text-sm text-muted-foreground max-w-sm">
-                Gracias por confiar en NyDweb. Hemos recibido tu mensaje y te responderemos lo antes posible.
-              </p>
-              <button
-                type="button"
-                onClick={handleNewMessage}
-                className="mt-2 px-5 py-2.5 rounded-xl border border-border text-sm font-semibold text-foreground hover:bg-muted transition-colors"
-              >
-                Enviar otro mensaje
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
-              {/* Honeypot anti-bot: invisible para usuarios reales. */}
-              <div
-                aria-hidden="true"
-                className="absolute -left-[9999px] h-px w-px overflow-hidden"
-              >
-                <label htmlFor="website">No rellenar</label>
-                <input
-                  id="website"
-                  name="website"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={form.website}
-                  onChange={handleChange}
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="name" className="text-xs font-medium text-muted-foreground">
-                    Nombre *
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    required
-                    minLength={2}
-                    maxLength={100}
-                    value={form.name}
-                    onChange={handleChange}
-                    placeholder="Tu nombre"
-                    className="px-3.5 py-2.5 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
-                  />
+          <div className="lg:col-span-7">
+            <div className="bg-bone-50 p-7 text-ink-900 md:p-10">
+              {submitted ? (
+                <div className="py-12 text-center">
+                  <p className="eyebrow text-petrol-600">Solicitud recibida</p>
+                  <h3 className="mt-5 text-3xl">Gracias por confiar en NyDweb.</h3>
+                  <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ink-700">Hemos recibido tu mensaje y te responderemos lo antes posible.</p>
+                  <button type="button" onClick={()=>{setSubmitted(false);setErrorMessage('')}} className="editorial-link mt-8 text-petrol-600">Enviar otro mensaje <ArrowRight className="h-3.5 w-3.5"/></button>
                 </div>
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="company" className="text-xs font-medium text-muted-foreground">
-                    Empresa (opcional)
-                  </label>
-                  <input
-                    id="company"
-                    name="company"
-                    maxLength={120}
-                    value={form.company}
-                    onChange={handleChange}
-                    placeholder="Nombre de tu empresa"
-                    className="px-3.5 py-2.5 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="email" className="text-xs font-medium text-muted-foreground">
-                    Correo electrónico *
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    maxLength={254}
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="correo@ejemplo.com"
-                    className="px-3.5 py-2.5 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
-                  />
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="phone" className="text-xs font-medium text-muted-foreground">
-                    Teléfono (opcional)
-                  </label>
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    maxLength={40}
-                    value={form.phone}
-                    onChange={handleChange}
-                    placeholder="+34 600 000 000"
-                    className="px-3.5 py-2.5 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="service" className="text-xs font-medium text-muted-foreground">
-                    ¿Qué necesitas? *
-                  </label>
-                  <select
-                    id="service"
-                    name="service"
-                    required
-                    value={form.service}
-                    onChange={handleChange}
-                    className="px-3.5 py-2.5 rounded-lg border border-input bg-background text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
-                  >
-                    <option value="" disabled>Selecciona una opción</option>
-                    <option value="Aplicación web">Aplicación web</option>
-                    <option value="Tienda online">Tienda online</option>
-                    <option value="Rediseño web">Rediseño web</option>
-                    <option value="Mantenimiento web">Mantenimiento web</option>
-                    <option value="Marketing digital">Marketing digital</option>
-                    <option value="Otro">Otro</option>
-                  </select>
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="budget" className="text-xs font-medium text-muted-foreground">
-                    Presupuesto aproximado
-                  </label>
-                  <select
-                    id="budget"
-                    name="budget"
-                    value={form.budget}
-                    onChange={handleChange}
-                    className="px-3.5 py-2.5 rounded-lg border border-input bg-background text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
-                  >
-                    <option value="">Prefiero hablarlo</option>
-                    <option value="0 € – 500 €">0 € – 500 €</option>
-                    <option value="500 € – 1.000 €">500 € – 1.000 €</option>
-                    <option value="1.000 € – 2.500 €">1.000 € – 2.500 €</option>
-                    <option value="2.500 € – 5.000 €">2.500 € – 5.000 €</option>
-                    <option value="Más de 5.000 €">Más de 5.000 €</option>
-                  </select>
-                </div>
-              </div>
-              
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="message" className="text-xs font-medium text-muted-foreground">
-                  Cuéntanos tu proyecto *
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  minLength={10}
-                  maxLength={3000}
-                  rows={5}
-                  value={form.message}
-                  onChange={handleChange}
-                  placeholder="Describe brevemente qué necesitas..."
-                  className="px-3.5 py-2.5 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow resize-none"
-                />
-              </div>
-
-              {errorMessage && (
-                <div
-                  role="alert"
-                  className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
-                >
-                  {errorMessage}
-                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-7" noValidate>
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                    <label htmlFor="website">No rellenar</label><input id="website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={handleChange}/>
+                  </div>
+                  <div className="grid gap-7 sm:grid-cols-2">
+                    <Field id="name" label="Nombre *" value={form.name} onChange={handleChange} required placeholder="Tu nombre" />
+                    <Field id="company" label="Empresa" value={form.company} onChange={handleChange} placeholder="Tu empresa" />
+                    <Field id="email" label="Correo electrónico *" type="email" value={form.email} onChange={handleChange} required placeholder="correo@ejemplo.com" />
+                    <Field id="phone" label="Teléfono" type="tel" value={form.phone} onChange={handleChange} placeholder="+34 600 000 000" />
+                  </div>
+                  <div className="grid gap-7 sm:grid-cols-2">
+                    <SelectField id="service" label="¿Qué necesitas? *" value={form.service} onChange={handleChange} required options={['Página web','Tienda online','Aplicación web','Rediseño web','Mantenimiento web','Marketing digital','Otro']} />
+                    <SelectField id="budget" label="Presupuesto aproximado" value={form.budget} onChange={handleChange} options={['Prefiero hablarlo','Menos de 500 €','500 € – 1.000 €','1.000 € – 2.500 €','2.500 € – 5.000 €','Más de 5.000 €']} />
+                  </div>
+                  <div>
+                    <label htmlFor="message" className="eyebrow block text-ink-500">Cuéntanos tu proyecto *</label>
+                    <textarea id="message" name="message" required minLength={10} maxLength={3000} rows={5} value={form.message} onChange={handleChange} placeholder="Describe brevemente qué necesitas..." className="mt-3 w-full border-b border-bone-300 bg-transparent px-0 py-2 text-base text-ink-900 placeholder:text-ink-500/70 focus:border-petrol-600 focus:outline-none resize-none"/>
+                  </div>
+                  {errorMessage && <div role="alert" className="border-l-2 border-terra-500 bg-terra-100 px-4 py-3 text-sm text-ink-900">{errorMessage}</div>}
+                  <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting} className="inline-flex items-center gap-2 bg-petrol-600 px-7 py-4 text-xs font-bold uppercase tracking-[.14em] text-bone-50 transition-colors hover:bg-petrol-700 disabled:cursor-not-allowed disabled:opacity-60">
+                    {isSubmitting ? 'Enviando...' : 'Solicitar presupuesto'} <ArrowRight className="h-3.5 w-3.5"/>
+                  </button>
+                </form>
               )}
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                aria-busy={isSubmitting}
-                className="mt-2 w-full py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {isSubmitting ? 'Enviando...' : 'Solicitar presupuesto'}
-              </button>
-            </form>
-          )}
+            </div>
+          </div>
         </div>
       </div>
     </section>
   )
+}
+
+function Field({id,label,type='text',value,onChange,required,placeholder}:{id:string;label:string;type?:string;value:string;onChange:(e:React.ChangeEvent<HTMLInputElement>)=>void;required?:boolean;placeholder:string}) {
+  return <div><label htmlFor={id} className="eyebrow block text-ink-500">{label}</label><input id={id} name={id} type={type} required={required} maxLength={254} value={value} onChange={onChange} placeholder={placeholder} className="mt-3 w-full border-b border-bone-300 bg-transparent px-0 py-2 text-base text-ink-900 placeholder:text-ink-500/70 focus:border-petrol-600 focus:outline-none"/></div>
+}
+function SelectField({id,label,value,onChange,required,options}:{id:string;label:string;value:string;onChange:(e:React.ChangeEvent<HTMLSelectElement>)=>void;required?:boolean;options:string[]}) {
+  return <div><label htmlFor={id} className="eyebrow block text-ink-500">{label}</label><select id={id} name={id} required={required} value={value} onChange={onChange} className="mt-3 w-full border-b border-bone-300 bg-transparent px-0 py-2 text-base text-ink-900 focus:border-petrol-600 focus:outline-none"><option value="" disabled={required}>Selecciona una opción</option>{options.map(o=><option key={o} value={o}>{o}</option>)}</select></div>
 }
