@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from 'next'
-import { Lato, Playfair_Display } from 'next/font/google'
+import { Inter, Sora } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
 
-const lato = Lato({ subsets: ['latin'], variable: '--font-lato', weight: ['400','700','900'] })
-const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', weight: ['400','500','600','700'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', weight: ['400','500','600','700'] })
+const sora = Sora({ subsets: ['latin'], variable: '--font-sora', weight: ['400','500','600','700'] })
 
 export const metadata: Metadata = {
   title: 'NyDweb | Diseño y Desarrollo Web en Madrid',
@@ -45,14 +45,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#0e1b2a',
+  themeColor: '#0b1220',
   width: 'device-width',
   initialScale: 1,
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${lato.variable} ${playfair.variable}`}>
+    <html lang="es" className={`${inter.variable} ${sora.variable}`}>
       <body className="antialiased">
         {children}
         <Analytics />
