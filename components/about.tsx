@@ -1,3 +1,7 @@
+'use client'
+
+import { Reveal, RevealGroup, RevealItem } from '@/components/motion'
+
 const values = [
   'Atención cercana y personalizada',
   'Nos adaptamos a tu presupuesto',
@@ -12,7 +16,7 @@ export default function About() {
     <section id="nosotros" className="bg-night-900 py-20 text-bone-100 md:py-28">
       <div className="container-nyd">
         <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
+          <Reveal className="lg:col-span-6">
             <p className="eyebrow flex items-center gap-3 text-bone-300"><span className="h-px w-8 bg-terra-500" />Sobre nosotros</p>
             <h2 className="mt-6 text-4xl leading-[1.12] md:text-[2.8rem]">Tecnología, creatividad y compromiso.</h2>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-bone-300">
@@ -24,17 +28,19 @@ export default function About() {
             <a href="#contacto" data-analytics-source="about" className="editorial-link mt-9 text-bone-100 hover:text-terra-500">
               Hablemos de tu proyecto <span aria-hidden>→</span>
             </a>
-          </div>
+          </Reveal>
 
           <div className="lg:col-span-6">
-            <div className="grid gap-px bg-white/10 sm:grid-cols-2">
+            <RevealGroup className="grid gap-px bg-white/10 sm:grid-cols-2" stagger={0.07}>
               {values.map((value, i) => (
-                <div key={value} className="bg-night-900 p-6">
-                  <p className="eyebrow text-petrol-500">0{i+1}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-bone-100">{value}</p>
-                </div>
+                <RevealItem key={value} className="group h-full">
+                  <div className="h-full bg-night-900 p-6 transition-colors duration-300 hover:bg-night-800">
+                    <p className="eyebrow text-petrol-500 transition-colors group-hover:text-petrol-100">0{i + 1}</p>
+                    <p className="mt-4 text-sm leading-relaxed text-bone-100">{value}</p>
+                  </div>
+                </RevealItem>
               ))}
-            </div>
+            </RevealGroup>
           </div>
         </div>
       </div>
